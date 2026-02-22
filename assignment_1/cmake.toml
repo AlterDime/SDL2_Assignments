@@ -1,0 +1,18 @@
+[project]
+name = "assignment-1"
+
+[vcpkg]
+version = "2026.01.16"
+packages = ["sdl2"]
+
+[find-package.SDL2]
+
+[target.assignment-1]
+type = "executable"
+sources = [
+    "src/main.cpp",
+    "src/Game.cpp",
+    "src/Player.cpp"
+]
+compile-features = ["cxx_std_11"]
+link-libraries = ["SDL2::SDL2", "SDL2::SDL2main"]
