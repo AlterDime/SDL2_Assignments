@@ -1,0 +1,22 @@
+[project]
+name = "assignment-2"
+
+[vcpkg]
+version = "2026.01.16"
+packages = ["sdl2"]
+
+[find-package.SDL2]
+
+[target.assignment-2]
+type = "executable"
+sources = ["src/main.cpp", "src/Game.cpp", "src/Paddle.cpp", "src/Ball.cpp", "src/HUD.cpp"]
+compile-features = ["cxx_std_17"]
+include-directories = ["include"]
+link-libraries = ["SDL2::SDL2", "SDL2::SDL2main"]
+cmake-after = """
+add_custom_command(TARGET assignment-2 POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:assignment-2>/assets
+)
+"""
